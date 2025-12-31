@@ -1,0 +1,288 @@
+body {
+     background: radial-gradient(circle at top, #2b0a1f, #0f0f0f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.book {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    perspective: 1500px;
+}
+
+.leaf {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left;
+}
+
+/* Esconde o checkbox */
+input {
+    display: none;
+}
+
+/* Lógica de virar a folha ao clicar */
+input:checked + .front,
+input:checked ~ .back {
+    /* Mantém as faces unidas no giro */
+}
+
+input:checked + .front + .back {
+    z-index: 10;
+}
+
+/* Quando marcado, a folha inteira gira */
+.leaf:has(input:checked) {
+    transform: rotateY(-180deg);
+    z-index: 10; /* Traz para frente quando vira */
+}
+
+/* Estilo das Faces */
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    box-shadow: inset 4px 0 30px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.3);
+}
+
+.front {
+    background: #fffaf0;
+    z-index: 2;
+}
+
+.back {
+    background: #fffaf0;
+    transform: rotateY(180deg);
+    z-index: 1;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Capas */
+.cover {
+    background: #5c0a35 !important;
+    color: gold;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cover-back {
+    background: #5c0a35 !important;
+    color: gold;
+    text-align: center;
+}
+
+/* Empilhamento inicial (para a capa ficar em cima) */
+.leaf:nth-child(1) { z-index: 5; }
+.leaf:nth-child(2) { z-index: 4; }
+.leaf:nth-child(3) { z-index: 3; }
+.leaf:nth-child(4) { z-index: 2; }
+.leaf:nth-child(5) { z-index: 1; }
+
+.heart {
+    font-size: 55px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.book-img {
+    width: 90%;               /* Largura da foto dentro da página */
+    max-height: 180px;        /* Limita a altura para sobrar espaço para o texto */
+    object-fit: cover;        /* Corta a foto para preencher o espaço sem esticar */
+    border-radius: 5px;
+    border: 3px solid white;  /* Moldura branca */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    margin-bottom: 5px;
+}
+.back, .front {
+    overflow: hidden;      /* Corta qualquer coisa que tente sair da página */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza tudo verticalmente */
+    padding: 20px;
+}
+.front, .back {
+    display: flex;
+    flex-direction: column;   /* Alinha os itens em coluna */
+    justify-content: space-between; /* Empurra o texto para o topo e a foto para a base */
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;         /* Impede que a foto saia da página */
+    text-align: center;
+}
+h2 {
+    margin: 5px 0;
+    font-size: 1.2em;
+}
+
+p {
+    font-size: 0.9em;
+    margin: 5px 0;
+    line-height: 1.2;
+}
+.front, .back {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    align-items: center;
+    padding: 25px;           
+    box-sizing: border-box;
+    text-align: center;      
+}
+h2 {
+    margin-top: 0;         
+    margin-bottom: 10px;     
+    font-size: 1.4em;
+    color: #5c0a35;          
+}
+
+p {
+    margin-bottom: 20px;    
+    line-height: 1.5;    
+}    
+.book-img {
+    width: 90%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-top: auto;        
+    border: 3px solid white;
+}
+.music-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: gold;
+    color: #5c0a35;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    transition: transform 0.3s, background-color 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.music-link {
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* Garante que a última página centralize bem o botão */
+.cover-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center;
+}
+.cover h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2em;
+}
+.book {
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    border-radius: 10px;
+}
+.front::after, .back::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, gold, transparent);
+}
+/* Vídeo de fundo */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.4) blur(1px);
+}
+
+/* Camada escura por cima do vídeo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+@media (max-width: 768px) {
+
+    .book {
+        width: 90vw;
+        height: 70vh;
+    }
+
+    .front, .back {
+        padding: 18px;
+        font-size: 0.95em;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+
+    p {
+        font-size: 0.95em;
+        line-height: 1.4;
+    }
+
+    .book-img {
+        max-height: 140px;
+    }
+
+    .music-link {
+        font-size: 0.8em;
+        padding: 8px 16px;
+    }
+
+    .heart {
+        font-size: 45px;
+    }
+}
+.front, .back {
+    min-height: 100%;
+    touch-action: manipulation;
+}
+@media (max-width: 768px) {
+    .bg-video {
+        filter: brightness(0.35);
+        blur: 0;
+    }
+}
+@media (max-width: 480px) {
+    .bg-video {
+        display: none;
+    }
+}
+body {
+    padding: 10px;
+}
